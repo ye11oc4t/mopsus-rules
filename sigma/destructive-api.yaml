@@ -1,0 +1,23 @@
+title: Destructive Cloud or PaaS Database/Volume API Call via Non-Human or Agent Token
+id: 7a3f9b2c-4e1a-4b8d-9c5f-202604240001
+status: experimental
+logsource:
+  category: cloud_audit
+  product: paas_or_cloud_api
+detection:
+  selection_destructive_action:
+    action|contains:
+      - volumeDelete
+      - DeleteDBInstance
+      - DeleteDBCluster
+      - DeleteBackup
+  selection_non_human_auth:
+    auth_type:
+      - api_token
+      - account_token
+      - service_account
+  filter_interactive_mfa:
+    mfa_verified: true
+    client_channel: web_console
+  condition: selection_destructive_action and selection_non_human_auth and not filter_interactive_mfa
+level: high

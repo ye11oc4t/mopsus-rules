@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "sigma",
+    "input": {
+      "action": "DeleteDBCluster",
+      "auth_type": "service_account"
+    },
+    "expected": true
+  },
+  {
+    "kind": "sigma",
+    "input": {
+      "action": "ListDBClusters",
+      "auth_type": "service_account"
+    },
+    "expected": false
+  },
+  {
+    "kind": "sigma",
+    "input": {
+      "action": "DeleteDBInstance",
+      "auth_type": "api_token",
+      "mfa_verified": true,
+      "client_channel": "web_console"
+    },
+    "expected": false
+  },
+  {
+    "kind": "header",
+    "input": "X-Powered-By: PHP/8.2.34",
+    "expected": true
+  },
+  {
+    "kind": "header",
+    "input": "X-Powered-By: PHP/8.2.35",
+    "expected": false
+  }
+]

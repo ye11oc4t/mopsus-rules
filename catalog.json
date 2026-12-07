@@ -1,0 +1,23 @@
+{
+  "MOPSUS-SIGMA-0001": {
+    "label": "Sigma: Destructive Cloud API via Agent Token",
+    "path": "sigma/destructive-api.yaml",
+    "mopsus_refs": [
+      "MOPSUS-2026-0002"
+    ]
+  },
+  "MOPSUS-NUCLEI-0001": {
+    "label": "Nuclei: Passive PHP2Shell Banner Exposure",
+    "path": "nuclei/php-banner.yaml",
+    "mopsus_refs": [
+      "MOPSUS-2026-0001"
+    ]
+  },
+  "MOPSUS-KUBE-0001": {
+    "label": "Kubescape Rego: Broad Token in Agent Pod",
+    "path": "rego/agent-token.rego",
+    "mopsus_refs": [
+      "MOPSUS-2026-0002"
+    ]
+  }
+}
